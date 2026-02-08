@@ -1,0 +1,219 @@
+{
+  "main": {
+    "id": "ce807deff022505a",
+    "type": "split",
+    "children": [
+      {
+        "id": "5f41c843da537b05",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1bf08a4ae4178028",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "8d44607e4d872884",
+    "type": "split",
+    "children": [
+      {
+        "id": "27f096b5c0e3754d",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a71d5d0720b4e5c6",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "dfb518c32a523fa3",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "369d69eb9210b5de",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "74552b66b18d2a3e",
+    "type": "split",
+    "children": [
+      {
+        "id": "3d02d9fa00ee2aa2",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "2025f4be00606f7b",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "3103e4839257d0d4",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "b6e3aed2afdcc9e4",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "cb7be015b7d2aa6e",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "60aced5f6b318fa6",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "1bf08a4ae4178028",
+  "lastOpenFiles": [
+    "LangGraph Tutorial/Level 4 - Production/05_best_practices.md",
+    "LangGraph Tutorial/Level 4 - Production/04_deployment.md",
+    "LangGraph Tutorial/Level 4 - Production/03_logging.md",
+    "LangGraph Tutorial/Level 4 - Production/02_testing.md",
+    "LangGraph Tutorial/Level 4 - Production/01_api_fastapi.md",
+    "LangGraph Tutorial/Level 4 - Production/README.md",
+    "LangGraph Tutorial/Level 4 - Production",
+    "LangGraph Tutorial/Level 3 - Advanced Patterns/05_parallel_execution.md",
+    "LangGraph Tutorial/Level 3 - Advanced Patterns/04_manejo_errores.md",
+    "LangGraph Tutorial/Level 3 - Advanced Patterns/03_streaming.md",
+    "LangGraph Tutorial/Level 3 - Advanced Patterns/02_subgrafos.md",
+    "LangGraph Tutorial/Level 3 - Advanced Patterns/01_multi_agentes.md",
+    "LangGraph Tutorial/Level 3 - Advanced Patterns/README.md",
+    "LangGraph Tutorial/Level 3 - Advanced Patterns",
+    "LangGraph Tutorial/Level 2 - Core Patterns/05_react_pattern.md",
+    "LangGraph Tutorial/Level 2 - Core Patterns/04_tool_calling.md",
+    "LangGraph Tutorial/Level 2 - Core Patterns/03_human_in_the_loop.md",
+    "LangGraph Tutorial/Level 2 - Core Patterns/02_checkpointing.md",
+    "LangGraph Tutorial/Level 2 - Core Patterns/01_ciclos_y_loops.md",
+    "LangGraph Tutorial/Level 2 - Core Patterns/README.md",
+    "LangGraph Tutorial/Level 2 - Core Patterns",
+    "LangGraph Tutorial/Level 1 - Fundamentals/05_edges_y_flujo.md",
+    "LangGraph Tutorial/Level 1 - Fundamentals/04_nodos_como_funciones.md",
+    "LangGraph Tutorial/Level 1 - Fundamentals/03_estados_y_typeddict.md",
+    "LangGraph Tutorial/Level 1 - Fundamentals/02_tu_primer_grafo.md",
+    "LangGraph Tutorial/Level 1 - Fundamentals/01_que_es_langgraph.md",
+    "LangGraph Tutorial/Level 1 - Fundamentals/README.md",
+    "LangGraph Tutorial/Level 1 - Fundamentals",
+    "LangGraph Tutorial/Guide LangGraph.md",
+    "LangGraph Tutorial",
+    "Python Guru Tips/Python Guru Concept 24 - Python Optimizations.md",
+    "Untitled.canvas",
+    "Untitled.base",
+    "Untitled 1.base",
+    "Python Guru Tips",
+    "Untitled 1.canvas"
+  ]
+}

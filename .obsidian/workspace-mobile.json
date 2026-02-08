@@ -1,0 +1,176 @@
+{
+  "main": {
+    "id": "f9b0638c2798dced",
+    "type": "split",
+    "children": [
+      {
+        "id": "be2cb128379debd1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "77cecab1c9ae55de",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "41a5bbdde3217528",
+    "type": "mobile-drawer",
+    "children": [
+      {
+        "id": "3b5aee6bcb8a4e13",
+        "type": "leaf",
+        "state": {
+          "type": "file-explorer",
+          "state": {
+            "sortOrder": "alphabetical",
+            "autoReveal": false
+          },
+          "icon": "lucide-folder-closed",
+          "title": "Files"
+        }
+      },
+      {
+        "id": "c655171976773dd5",
+        "type": "leaf",
+        "state": {
+          "type": "search",
+          "state": {
+            "query": "",
+            "matchingCase": false,
+            "explainSearch": false,
+            "collapseAll": false,
+            "extraContext": false,
+            "sortOrder": "alphabetical"
+          },
+          "icon": "lucide-search",
+          "title": "Search"
+        }
+      },
+      {
+        "id": "d804ef9b8baceea9",
+        "type": "leaf",
+        "state": {
+          "type": "tag",
+          "state": {
+            "sortOrder": "frequency",
+            "useHierarchy": true,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-tags",
+          "title": "Tags"
+        }
+      },
+      {
+        "id": "f0cb82c6f303400c",
+        "type": "leaf",
+        "state": {
+          "type": "all-properties",
+          "state": {
+            "sortOrder": "frequency",
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-archive",
+          "title": "All properties"
+        }
+      },
+      {
+        "id": "623236589ad9c1ed",
+        "type": "leaf",
+        "state": {
+          "type": "bookmarks",
+          "state": {},
+          "icon": "lucide-bookmark",
+          "title": "Bookmarks"
+        }
+      }
+    ],
+    "currentTab": 0
+  },
+  "right": {
+    "id": "1cfecc61f5946601",
+    "type": "mobile-drawer",
+    "children": [
+      {
+        "id": "b81e0f215673dd72",
+        "type": "leaf",
+        "state": {
+          "type": "backlink",
+          "state": {
+            "file": "Alma/ADK Tutorial/Level 1 - Fundamentals/02_tu_primer_agente.md",
+            "collapseAll": false,
+            "extraContext": false,
+            "sortOrder": "alphabetical",
+            "showSearch": false,
+            "searchQuery": "",
+            "backlinkCollapsed": false,
+            "unlinkedCollapsed": true
+          },
+          "icon": "links-coming-in",
+          "title": "Backlinks"
+        }
+      },
+      {
+        "id": "fc50d8cde832de08",
+        "type": "leaf",
+        "state": {
+          "type": "outgoing-link",
+          "state": {
+            "linksCollapsed": false,
+            "unlinkedCollapsed": true
+          },
+          "icon": "links-going-out",
+          "title": "Outgoing links"
+        }
+      },
+      {
+        "id": "fa50df17f842e7c6",
+        "type": "leaf",
+        "state": {
+          "type": "outline",
+          "state": {
+            "followCursor": false,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-list",
+          "title": "Outline"
+        }
+      }
+    ],
+    "currentTab": 0
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "77cecab1c9ae55de",
+  "lastOpenFiles": [
+    "Alma/ADK Tutorial/Level 1 - Fundamentals/02_tu_primer_agente.md",
+    "Alma/ADK Tutorial/Level 1 - Fundamentals/01_que_es_adk.md",
+    "Alma/LangGraph Tutorial/Level 1 - Fundamentals/05_edges_y_flujo.md",
+    "Alma/LangGraph Tutorial/Level 1 - Fundamentals/README.md",
+    "Alma/LangGraph Tutorial/Level 1 - Fundamentals/03_estados_y_typeddict.md",
+    "Alma/LangGraph Tutorial/Level 1 - Fundamentals/02_tu_primer_grafo.md",
+    "Alma/Python Guru Tips/Python Guru Concept 7 - Context Managers.md",
+    "Alma/LangGraph Tutorial/Level 1 - Fundamentals/01_que_es_langgraph.md"
+  ]
+}
