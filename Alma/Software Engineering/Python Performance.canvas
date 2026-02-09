@@ -1,0 +1,19 @@
+{
+	"nodes":[
+		{"id":"center","x":0,"y":0,"width":250,"height":100,"type":"text","text":"# Python\n**High Performance**","color":"3"},
+		{"id":"asyncio","x":-400,"y":-200,"width":200,"height":120,"type":"text","text":"## AsyncIO 🔄\n- Coroutines\n- Tasks\n- Semaphores\n- Non-blocking I/O","color":"4"},
+		{"id":"profiling","x":400,"y":-200,"width":200,"height":120,"type":"text","text":"## Profiling 🔍\n- cProfile\n- memray\n- py-spy\n- line_profiler","color":"5"},
+		{"id":"memory","x":-400,"y":150,"width":200,"height":120,"type":"text","text":"## Memory 🧠\n- Generators\n- __slots__\n- Lazy eval\n- WeakRef","color":"1"},
+		{"id":"concurrency","x":400,"y":150,"width":200,"height":120,"type":"text","text":"## Concurrency ⚡\n- Threading\n- Multiprocessing\n- ProcessPool\n- uvloop","color":"2"},
+		{"id":"structures","x":0,"y":-280,"width":200,"height":100,"type":"text","text":"## Data Structures\ndict O(1)\nset O(1)\ndeque O(1)"},
+		{"id":"caching","x":0,"y":230,"width":200,"height":80,"type":"text","text":"## Caching\nlru_cache\nfunctools.cache\nRedis"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"center","fromSide":"left","toNode":"asyncio","toSide":"right"},
+		{"id":"e2","fromNode":"center","fromSide":"right","toNode":"profiling","toSide":"left"},
+		{"id":"e3","fromNode":"center","fromSide":"left","toNode":"memory","toSide":"right"},
+		{"id":"e4","fromNode":"center","fromSide":"right","toNode":"concurrency","toSide":"left"},
+		{"id":"e5","fromNode":"center","fromSide":"top","toNode":"structures","toSide":"bottom"},
+		{"id":"e6","fromNode":"center","fromSide":"bottom","toNode":"caching","toSide":"top"}
+	]
+}

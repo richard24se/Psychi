@@ -1,0 +1,18 @@
+{
+	"nodes":[
+		{"id":"parser","type":"text","text":"# 📝 Parser Agent\nExtract structured data","x":-220,"y":0,"width":220,"height":140,"color":"4"},
+		{"id":"scorer","type":"text","text":"# ⭐ Scorer Agent\nCandidate ranking","x":60,"y":60,"width":180,"height":160,"color":"6"},
+		{"id":"matcher","type":"text","text":"# 🎯 Matcher Agent\nJob requirements matching","x":60,"y":-280,"width":180,"height":200,"color":"5"},
+		{"id":"cv","type":"text","text":"# 📄 CV/Resume\nPDF, DOCX, LinkedIn","x":-480,"y":0,"width":200,"height":140,"color":"1"},
+		{"id":"scheduler","type":"text","text":"# 📅 Scheduler Agent\nInterview scheduling","x":360,"y":-70,"width":200,"height":160,"color":"3"},
+		{"id":"output","type":"text","text":"# ✅ Result\n**Shortlist + Interview**\n\nMatch score + feedback","x":620,"y":-30,"width":220,"height":150,"color":"1"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"cv","fromSide":"right","toNode":"parser","toSide":"left"},
+		{"id":"e2","fromNode":"parser","fromSide":"right","toNode":"matcher","toSide":"left"},
+		{"id":"e3","fromNode":"parser","fromSide":"right","toNode":"scorer","toSide":"left"},
+		{"id":"e4","fromNode":"matcher","fromSide":"right","toNode":"scheduler","toSide":"left"},
+		{"id":"e5","fromNode":"scorer","fromSide":"right","toNode":"scheduler","toSide":"left"},
+		{"id":"e6","fromNode":"scheduler","fromSide":"right","toNode":"output","toSide":"left"}
+	]
+}

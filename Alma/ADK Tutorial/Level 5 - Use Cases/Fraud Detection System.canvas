@@ -1,0 +1,21 @@
+{
+	"nodes":[
+		{"id":"tx","type":"text","text":"# 💳 Transaction\nIncoming data","x":-440,"y":0,"width":200,"height":153,"color":"1"},
+		{"id":"collector","type":"text","text":"# 📥 Data Collector\nEnrich transaction data","x":-180,"y":0,"width":180,"height":153,"color":"4"},
+		{"id":"analyzer","type":"text","text":"# 🔍 Analyzer Agent\nProfile vs transaction","x":60,"y":0,"width":200,"height":125,"color":"5"},
+		{"id":"decision","type":"text","text":"# ✅ Decision\n**APPROVE | REVIEW | BLOCK**\n\nrisk_score + explanation","x":620,"y":-75,"width":200,"height":200,"color":"1"},
+		{"id":"explainer","type":"text","text":"# 💬 Explainer Agent\nHuman-readable decision","x":380,"y":180,"width":180,"height":180,"color":"3"},
+		{"id":"risk","type":"text","text":"# ⚠️ Risk Agent\nRisk scoring 0-100","x":360,"y":-30,"width":180,"height":150,"color":"2"},
+		{"id":"pattern","type":"text","text":"# 📊 Pattern Agent\nHistorical patterns","x":380,"y":-280,"width":180,"height":140,"color":"6"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"tx","fromSide":"right","toNode":"collector","toSide":"left"},
+		{"id":"e2","fromNode":"collector","fromSide":"right","toNode":"analyzer","toSide":"left"},
+		{"id":"e3","fromNode":"analyzer","fromSide":"right","toNode":"pattern","toSide":"left"},
+		{"id":"e4","fromNode":"analyzer","fromSide":"right","toNode":"risk","toSide":"left"},
+		{"id":"e5","fromNode":"analyzer","fromSide":"right","toNode":"explainer","toSide":"left"},
+		{"id":"e6","fromNode":"pattern","fromSide":"right","toNode":"decision","toSide":"left"},
+		{"id":"e7","fromNode":"risk","fromSide":"right","toNode":"decision","toSide":"left"},
+		{"id":"e8","fromNode":"explainer","fromSide":"right","toNode":"decision","toSide":"left"}
+	]
+}

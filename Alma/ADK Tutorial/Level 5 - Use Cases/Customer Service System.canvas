@@ -1,0 +1,22 @@
+{
+	"nodes":[
+		{"id":"customer","type":"text","text":"# 👤 Customer\nIncoming message","x":-520,"y":10,"width":200,"height":130,"color":"1"},
+		{"id":"router","type":"text","text":"# 🔀 Router Agent\nClassify intent","x":-300,"y":0,"width":220,"height":140,"color":"5"},
+		{"id":"faq","type":"text","text":"# ❓ FAQ Agent\nKnowledge base","x":60,"y":-340,"width":180,"height":160,"color":"4"},
+		{"id":"technical","type":"text","text":"# 🔧 Technical Agent\nTroubleshooting","x":60,"y":48,"width":180,"height":185,"color":"3"},
+		{"id":"response","type":"text","text":"# 💬 Response\nInstant answer or\nhuman connection","x":480,"y":48,"width":180,"height":152,"color":"1"},
+		{"id":"order","type":"text","text":"# 📦 Order Agent\nTracking & status","x":60,"y":-150,"width":180,"height":160,"color":"6"},
+		{"id":"escalation","type":"text","text":"# 👨‍💼 Escalation Agent\nHuman handoff","x":60,"y":300,"width":180,"height":160,"color":"2"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"customer","fromSide":"right","toNode":"router","toSide":"left"},
+		{"id":"e2","fromNode":"router","fromSide":"right","toNode":"faq","toSide":"left","label":"FAQ"},
+		{"id":"e3","fromNode":"router","fromSide":"right","toNode":"order","toSide":"left","label":"Order"},
+		{"id":"e4","fromNode":"router","fromSide":"right","toNode":"technical","toSide":"left","label":"Tech"},
+		{"id":"e5","fromNode":"router","fromSide":"right","toNode":"escalation","toSide":"left","label":"Escalate"},
+		{"id":"e6","fromNode":"faq","fromSide":"right","toNode":"response","toSide":"left"},
+		{"id":"e7","fromNode":"order","fromSide":"right","toNode":"response","toSide":"left"},
+		{"id":"e8","fromNode":"technical","fromSide":"right","toNode":"response","toSide":"left"},
+		{"id":"e9","fromNode":"escalation","fromSide":"right","toNode":"response","toSide":"left"}
+	]
+}

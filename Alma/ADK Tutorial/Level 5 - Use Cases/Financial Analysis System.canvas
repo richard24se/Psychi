@@ -1,0 +1,84 @@
+{
+  "nodes": [
+    {
+      "id": "data",
+      "type": "text",
+      "text": "# 📊 Market Data\nReal-time feeds",
+      "x": -400,
+      "y": 0,
+      "width": 160,
+      "height": 100,
+      "color": "1"
+    },
+    {
+      "id": "collector",
+      "type": "text",
+      "text": "# 📥 Collector Agent\nAggregate sources",
+      "x": -180,
+      "y": 0,
+      "width": 180,
+      "height": 100,
+      "color": "4"
+    },
+    {
+      "id": "technical",
+      "type": "text",
+      "text": "# 📈 Technical Agent\nCharts & indicators",
+      "x": 60,
+      "y": -100,
+      "width": 180,
+      "height": 100,
+      "color": "6"
+    },
+    {
+      "id": "fundamental",
+      "type": "text",
+      "text": "# 📋 Fundamental Agent\nFinancial statements",
+      "x": 60,
+      "y": 20,
+      "width": 180,
+      "height": 100,
+      "color": "5"
+    },
+    {
+      "id": "risk",
+      "type": "text",
+      "text": "# ⚠️ Risk Agent\nVaR & exposure",
+      "x": 60,
+      "y": 140,
+      "width": 180,
+      "height": 100,
+      "color": "2"
+    },
+    {
+      "id": "reporter",
+      "type": "text",
+      "text": "# 📄 Reporter Agent\nGenerate reports",
+      "x": 300,
+      "y": 20,
+      "width": 180,
+      "height": 100,
+      "color": "3"
+    },
+    {
+      "id": "output",
+      "type": "text",
+      "text": "# ✅ Analysis\n**BUY | HOLD | SELL**\n\nTarget price + rationale",
+      "x": 540,
+      "y": 20,
+      "width": 180,
+      "height": 120,
+      "color": "1"
+    }
+  ],
+  "edges": [
+    {"id": "e1", "fromNode": "data", "toNode": "collector", "fromSide": "right", "toSide": "left"},
+    {"id": "e2", "fromNode": "collector", "toNode": "technical", "fromSide": "right", "toSide": "left"},
+    {"id": "e3", "fromNode": "collector", "toNode": "fundamental", "fromSide": "right", "toSide": "left"},
+    {"id": "e4", "fromNode": "collector", "toNode": "risk", "fromSide": "right", "toSide": "left"},
+    {"id": "e5", "fromNode": "technical", "toNode": "reporter", "fromSide": "right", "toSide": "left"},
+    {"id": "e6", "fromNode": "fundamental", "toNode": "reporter", "fromSide": "right", "toSide": "left"},
+    {"id": "e7", "fromNode": "risk", "toNode": "reporter", "fromSide": "right", "toSide": "left"},
+    {"id": "e8", "fromNode": "reporter", "toNode": "output", "fromSide": "right", "toSide": "left"}
+  ]
+}

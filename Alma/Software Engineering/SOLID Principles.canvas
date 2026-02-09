@@ -1,0 +1,25 @@
+{
+	"nodes":[
+		{"id":"solid-center","x":0,"y":0,"width":200,"height":80,"type":"text","text":"# SOLID\n**5 Principios de Diseño OOP**","color":"6"},
+		{"id":"srp","x":-400,"y":-200,"width":280,"height":120,"type":"text","text":"## S - Single Responsibility\n\n*Una clase, una razón para cambiar*\n\n[[01-Single Responsibility Principle]]","color":"1"},
+		{"id":"ocp","x":120,"y":-280,"width":280,"height":120,"type":"text","text":"## O - Open/Closed\n\n*Abierto a extensión, cerrado a modificación*\n\n[[02-Open Closed Principle]]","color":"2"},
+		{"id":"lsp","x":400,"y":-80,"width":280,"height":120,"type":"text","text":"## L - Liskov Substitution\n\n*Subtipos deben ser sustituibles*\n\n[[03-Liskov Substitution Principle]]","color":"3"},
+		{"id":"isp","x":200,"y":200,"width":280,"height":120,"type":"text","text":"## I - Interface Segregation\n\n*Interfaces pequeñas y específicas*\n\n[[04-Interface Segregation Principle]]","color":"4"},
+		{"id":"dip","x":-300,"y":180,"width":280,"height":120,"type":"text","text":"## D - Dependency Inversion\n\n*Depender de abstracciones*\n\n[[05-Dependency Inversion Principle]]","color":"5"},
+		{"id":"clean-arch","x":-500,"y":400,"width":250,"height":80,"type":"text","text":"**Clean Architecture**\n[[Clean Architecture]]","color":"6"},
+		{"id":"patterns","x":300,"y":400,"width":250,"height":80,"type":"text","text":"**Design Patterns**\n[[Guide Patrones de Diseño]]","color":"6"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"solid-center","fromSide":"left","toNode":"srp","toSide":"bottom"},
+		{"id":"e2","fromNode":"solid-center","fromSide":"top","toNode":"ocp","toSide":"bottom"},
+		{"id":"e3","fromNode":"solid-center","fromSide":"right","toNode":"lsp","toSide":"left"},
+		{"id":"e4","fromNode":"solid-center","fromSide":"bottom","toNode":"isp","toSide":"top"},
+		{"id":"e5","fromNode":"solid-center","fromSide":"bottom","toNode":"dip","toSide":"top"},
+		{"id":"e6","fromNode":"srp","fromSide":"right","toNode":"ocp","toSide":"left","label":"secuencia"},
+		{"id":"e7","fromNode":"ocp","fromSide":"right","toNode":"lsp","toSide":"top"},
+		{"id":"e8","fromNode":"lsp","fromSide":"bottom","toNode":"isp","toSide":"right"},
+		{"id":"e9","fromNode":"isp","fromSide":"left","toNode":"dip","toSide":"right"},
+		{"id":"e10","fromNode":"dip","fromSide":"bottom","toNode":"clean-arch","toSide":"top"},
+		{"id":"e11","fromNode":"isp","fromSide":"bottom","toNode":"patterns","toSide":"top"}
+	]
+}

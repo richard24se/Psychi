@@ -1,0 +1,31 @@
+{
+	"nodes": [
+		{"id": "center", "x": 0, "y": 0, "width": 220, "height": 100, "type": "text", "text": "# Design Patterns\n**Software Engineering**", "color": "4"},
+		
+		{"id": "creational", "x": -400, "y": -150, "width": 200, "height": 120, "type": "text", "text": "## Creational 🏗️\n- Factory\n- Singleton\n- Builder\n- Prototype", "color": "1"},
+		
+		{"id": "structural", "x": 400, "y": -150, "width": 200, "height": 120, "type": "text", "text": "## Structural 🏛️\n- Decorator\n- Adapter\n- Facade\n- Composite", "color": "2"},
+		
+		{"id": "behavioral", "x": 0, "y": -250, "width": 200, "height": 120, "type": "text", "text": "## Behavioral 🎭\n- Strategy\n- Observer\n- Command\n- State", "color": "3"},
+		
+		{"id": "factory", "x": -400, "y": 150, "width": 150, "height": 80, "type": "file", "file": "Software Engineering/Patterns/Factory Pattern.md", "color": "1"},
+		
+		{"id": "strategy", "x": 0, "y": 200, "width": 150, "height": 80, "type": "file", "file": "Software Engineering/Patterns/Strategy Pattern.md", "color": "3"},
+		
+		{"id": "observer", "x": -200, "y": 200, "width": 150, "height": 80, "type": "file", "file": "Software Engineering/Patterns/Observer Pattern.md", "color": "3"},
+		
+		{"id": "decorator", "x": 200, "y": 200, "width": 150, "height": 80, "type": "file", "file": "Software Engineering/Patterns/Decorator Pattern.md", "color": "2"},
+		
+		{"id": "repository", "x": 400, "y": 150, "width": 150, "height": 80, "type": "file", "file": "Software Engineering/Patterns/Repository Pattern.md", "color": "5"}
+	],
+	"edges": [
+		{"id": "e1", "fromNode": "center", "fromSide": "left", "toNode": "creational", "toSide": "right"},
+		{"id": "e2", "fromNode": "center", "fromSide": "right", "toNode": "structural", "toSide": "left"},
+		{"id": "e3", "fromNode": "center", "fromSide": "top", "toNode": "behavioral", "toSide": "bottom"},
+		{"id": "e4", "fromNode": "creational", "fromSide": "bottom", "toNode": "factory", "toSide": "top"},
+		{"id": "e5", "fromNode": "behavioral", "fromSide": "bottom", "toNode": "strategy", "toSide": "top"},
+		{"id": "e6", "fromNode": "behavioral", "fromSide": "bottom", "toNode": "observer", "toSide": "top"},
+		{"id": "e7", "fromNode": "structural", "fromSide": "bottom", "toNode": "decorator", "toSide": "top"},
+		{"id": "e8", "fromNode": "structural", "fromSide": "bottom", "toNode": "repository", "toSide": "top"}
+	]
+}

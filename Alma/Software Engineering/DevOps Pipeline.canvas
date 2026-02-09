@@ -1,0 +1,30 @@
+{
+	"nodes": [
+		{"id": "center", "x": 0, "y": 0, "width": 220, "height": 100, "type": "text", "text": "# DevOps Pipeline\n**CI/CD → Deploy**", "color": "4"},
+		
+		{"id": "code", "x": -500, "y": 0, "width": 150, "height": 80, "type": "text", "text": "## 1. Code\nGit\nFeature branch", "color": "1"},
+		
+		{"id": "build", "x": -300, "y": -150, "width": 150, "height": 80, "type": "text", "text": "## 2. Build\nDocker\nTests", "color": "2"},
+		
+		{"id": "test", "x": 0, "y": -200, "width": 150, "height": 80, "type": "text", "text": "## 3. Test\nUnit\nIntegration\nE2E", "color": "3"},
+		
+		{"id": "deploy", "x": 300, "y": -150, "width": 150, "height": 80, "type": "text", "text": "## 4. Deploy\nK8s\nTerraform", "color": "5"},
+		
+		{"id": "monitor", "x": 500, "y": 0, "width": 150, "height": 80, "type": "text", "text": "## 5. Monitor\nPrometheus\nGrafana", "color": "6"},
+		
+		{"id": "docker", "x": -200, "y": 180, "width": 130, "height": 60, "type": "file", "file": "Software Engineering/DevOps/Docker Containerization.md", "color": "2"},
+		
+		{"id": "k8s", "x": 0, "y": 180, "width": 130, "height": 60, "type": "file", "file": "Software Engineering/DevOps/Kubernetes Basics.md", "color": "5"},
+		
+		{"id": "cicd", "x": 200, "y": 180, "width": 130, "height": 60, "type": "file", "file": "Software Engineering/DevOps/CI-CD Pipelines.md", "color": "4"}
+	],
+	"edges": [
+		{"id": "e1", "fromNode": "code", "fromSide": "right", "toNode": "build", "toSide": "left"},
+		{"id": "e2", "fromNode": "build", "fromSide": "right", "toNode": "test", "toSide": "left"},
+		{"id": "e3", "fromNode": "test", "fromSide": "right", "toNode": "deploy", "toSide": "left"},
+		{"id": "e4", "fromNode": "deploy", "fromSide": "right", "toNode": "monitor", "toSide": "left"},
+		{"id": "e5", "fromNode": "center", "fromSide": "bottom", "toNode": "docker", "toSide": "top"},
+		{"id": "e6", "fromNode": "center", "fromSide": "bottom", "toNode": "k8s", "toSide": "top"},
+		{"id": "e7", "fromNode": "center", "fromSide": "bottom", "toNode": "cicd", "toSide": "top"}
+	]
+}

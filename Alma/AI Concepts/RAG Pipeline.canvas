@@ -1,0 +1,28 @@
+{
+	"nodes": [
+		{"id": "center", "x": 0, "y": 0, "width": 220, "height": 100, "type": "text", "text": "# RAG\n**Retrieval Augmented Generation**", "color": "6"},
+		
+		{"id": "docs", "x": -500, "y": -150, "width": 180, "height": 80, "type": "text", "text": "## 📄 Documents\nPDF, Web, DB\nCode, API", "color": "1"},
+		
+		{"id": "chunk", "x": -500, "y": 50, "width": 180, "height": 80, "type": "text", "text": "## ✂️ Chunking\nTokens\nSentences\nSemantic", "color": "2"},
+		
+		{"id": "embed", "x": -250, "y": 200, "width": 180, "height": 80, "type": "text", "text": "## 🔢 Embeddings\nOpenAI\nGemini\nSentence-T", "color": "3"},
+		
+		{"id": "vector", "x": 50, "y": 200, "width": 180, "height": 80, "type": "text", "text": "## 🗄️ Vector DB\nChromaDB\nPinecone\nWeaviate", "color": "4"},
+		
+		{"id": "retrieve", "x": 300, "y": 50, "width": 180, "height": 80, "type": "text", "text": "## 🔍 Retrieval\nSimilarity\nReranking\nHybrid", "color": "5"},
+		
+		{"id": "llm", "x": 300, "y": -150, "width": 180, "height": 80, "type": "text", "text": "## 🤖 LLM\nContext + Query\n→ Response", "color": "6"},
+		
+		{"id": "query", "x": 0, "y": -200, "width": 150, "height": 60, "type": "text", "text": "**User Query**\n💬"}
+	],
+	"edges": [
+		{"id": "e1", "fromNode": "docs", "fromSide": "bottom", "toNode": "chunk", "toSide": "top"},
+		{"id": "e2", "fromNode": "chunk", "fromSide": "right", "toNode": "embed", "toSide": "left"},
+		{"id": "e3", "fromNode": "embed", "fromSide": "right", "toNode": "vector", "toSide": "left"},
+		{"id": "e4", "fromNode": "query", "fromSide": "right", "toNode": "retrieve", "toSide": "top"},
+		{"id": "e5", "fromNode": "vector", "fromSide": "right", "toNode": "retrieve", "toSide": "bottom"},
+		{"id": "e6", "fromNode": "retrieve", "fromSide": "top", "toNode": "llm", "toSide": "bottom"},
+		{"id": "e7", "fromNode": "llm", "fromSide": "left", "toNode": "query", "toSide": "right"}
+	]
+}

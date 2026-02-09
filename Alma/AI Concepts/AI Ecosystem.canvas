@@ -1,0 +1,26 @@
+{
+	"nodes":[
+		{"id":"center","x":0,"y":0,"width":220,"height":100,"type":"text","text":"# AI & LLM\n**Ecosistema Completo**","color":"6"},
+		{"id":"ml-basics","x":-500,"y":-300,"width":250,"height":100,"type":"text","text":"## 🧮 ML Fundamentals\n- Supervised Learning\n- Neural Networks\n- Transformers","color":"1"},
+		{"id":"llm-core","x":0,"y":-350,"width":250,"height":120,"type":"text","text":"## 🤖 LLM Deep Dive\n- [[How LLMs Work]]\n- [[Prompt Engineering]]\n- [[Fine-Tuning LLMs]]","color":"2"},
+		{"id":"agents","x":400,"y":-200,"width":280,"height":140,"type":"text","text":"## 🕵️ Agent Patterns\n- [[ReAct Pattern]]\n- [[Chain of Thought]]\n- [[Multi-Agent Systems]]\n- [[Tool Use Patterns]]","color":"3"},
+		{"id":"rag","x":400,"y":100,"width":280,"height":140,"type":"text","text":"## 📚 RAG & Retrieval\n- [[RAG - Retrieval Augmented Generation]]\n- [[Embeddings Deep Dive]]\n- [[Vector Databases]]\n- [[Chunking Strategies]]","color":"4"},
+		{"id":"frameworks","x":-100,"y":300,"width":300,"height":140,"type":"text","text":"## 🛠️ Frameworks\n- [[LangChain Overview]]\n- [[LangGraph]]\n- [[Google ADK]]\n- [[CrewAI Patterns]]","color":"5"},
+		{"id":"protocols","x":-500,"y":150,"width":260,"height":120,"type":"text","text":"## 🔌 Protocolos\n- [[MCP - Model Context Protocol]]\n- [[A2A - Agent to Agent Protocol]]","color":"1"},
+		{"id":"mlops","x":-500,"y":-100,"width":250,"height":100,"type":"text","text":"## ⚙️ MLOps\n- Model Monitoring\n- Evaluation Metrics\n- [[Guardrails AI]]","color":"2"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"center","fromSide":"left","toNode":"ml-basics","toSide":"right"},
+		{"id":"e2","fromNode":"center","fromSide":"top","toNode":"llm-core","toSide":"bottom"},
+		{"id":"e3","fromNode":"center","fromSide":"right","toNode":"agents","toSide":"left"},
+		{"id":"e4","fromNode":"center","fromSide":"right","toNode":"rag","toSide":"left"},
+		{"id":"e5","fromNode":"center","fromSide":"bottom","toNode":"frameworks","toSide":"top"},
+		{"id":"e6","fromNode":"center","fromSide":"left","toNode":"protocols","toSide":"right"},
+		{"id":"e7","fromNode":"ml-basics","fromSide":"bottom","toNode":"llm-core","toSide":"left","label":"evolución"},
+		{"id":"e8","fromNode":"llm-core","fromSide":"right","toNode":"agents","toSide":"top"},
+		{"id":"e9","fromNode":"agents","fromSide":"bottom","toNode":"rag","toSide":"top","label":"usa"},
+		{"id":"e10","fromNode":"rag","fromSide":"bottom","toNode":"frameworks","toSide":"right"},
+		{"id":"e11","fromNode":"frameworks","fromSide":"left","toNode":"protocols","toSide":"bottom"},
+		{"id":"e12","fromNode":"ml-basics","fromSide":"bottom","toNode":"mlops","toSide":"top"}
+	]
+}

@@ -1,0 +1,27 @@
+{
+	"nodes": [
+		{"id": "center", "x": 0, "y": 0, "width": 220, "height": 100, "type": "text", "text": "# Kubernetes\n**Container Orchestration**", "color": "4"},
+		
+		{"id": "pods", "x": -400, "y": -200, "width": 180, "height": 100, "type": "text", "text": "## Pods 📦\nSmallest unit\nContainers\nShared network", "color": "1"},
+		
+		{"id": "deploy", "x": 0, "y": -280, "width": 180, "height": 100, "type": "text", "text": "## Deployments\nReplicas\nRolling updates\nRollback", "color": "2"},
+		
+		{"id": "service", "x": 400, "y": -200, "width": 180, "height": 100, "type": "text", "text": "## Services\nClusterIP\nNodePort\nLoadBalancer", "color": "3"},
+		
+		{"id": "config", "x": -400, "y": 150, "width": 180, "height": 100, "type": "text", "text": "## ConfigMaps\nSecrets\nEnvironment\nVolumes", "color": "5"},
+		
+		{"id": "ingress", "x": 0, "y": 200, "width": 180, "height": 100, "type": "text", "text": "## Ingress\nHTTP routing\nTLS termination\nPath-based", "color": "6"},
+		
+		{"id": "scale", "x": 400, "y": 150, "width": 180, "height": 100, "type": "text", "text": "## Autoscaling\nHPA\nVPA\nCluster autoscaler", "color": "1"}
+	],
+	"edges": [
+		{"id": "e1", "fromNode": "center", "fromSide": "left", "toNode": "pods", "toSide": "right"},
+		{"id": "e2", "fromNode": "center", "fromSide": "top", "toNode": "deploy", "toSide": "bottom"},
+		{"id": "e3", "fromNode": "center", "fromSide": "right", "toNode": "service", "toSide": "left"},
+		{"id": "e4", "fromNode": "center", "fromSide": "left", "toNode": "config", "toSide": "right"},
+		{"id": "e5", "fromNode": "center", "fromSide": "bottom", "toNode": "ingress", "toSide": "top"},
+		{"id": "e6", "fromNode": "center", "fromSide": "right", "toNode": "scale", "toSide": "left"},
+		{"id": "e7", "fromNode": "pods", "fromSide": "top", "toNode": "deploy", "toSide": "left"},
+		{"id": "e8", "fromNode": "service", "fromSide": "bottom", "toNode": "ingress", "toSide": "right"}
+	]
+}

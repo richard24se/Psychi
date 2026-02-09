@@ -1,0 +1,72 @@
+{
+  "nodes": [
+    {
+      "id": "doc",
+      "type": "text",
+      "text": "# 📄 Contract\nPDF/DOCX document",
+      "x": -400,
+      "y": 0,
+      "width": 160,
+      "height": 100,
+      "color": "1"
+    },
+    {
+      "id": "parser",
+      "type": "text",
+      "text": "# 📝 Parser Agent\nExtract clauses",
+      "x": -180,
+      "y": 0,
+      "width": 180,
+      "height": 100,
+      "color": "4"
+    },
+    {
+      "id": "risk",
+      "type": "text",
+      "text": "# ⚠️ Risk Agent\nIdentify risky clauses",
+      "x": 60,
+      "y": -80,
+      "width": 180,
+      "height": 100,
+      "color": "2"
+    },
+    {
+      "id": "compliance",
+      "type": "text",
+      "text": "# ✅ Compliance Agent\nRegulatory check",
+      "x": 60,
+      "y": 60,
+      "width": 180,
+      "height": 100,
+      "color": "6"
+    },
+    {
+      "id": "summarizer",
+      "type": "text",
+      "text": "# 📋 Summarizer Agent\nExecutive summary",
+      "x": 300,
+      "y": 0,
+      "width": 180,
+      "height": 100,
+      "color": "5"
+    },
+    {
+      "id": "output",
+      "type": "text",
+      "text": "# ✅ Analysis\n**APPROVE | REVIEW | REJECT**\n\nRisks + recommendations",
+      "x": 540,
+      "y": 0,
+      "width": 180,
+      "height": 120,
+      "color": "1"
+    }
+  ],
+  "edges": [
+    {"id": "e1", "fromNode": "doc", "toNode": "parser", "fromSide": "right", "toSide": "left"},
+    {"id": "e2", "fromNode": "parser", "toNode": "risk", "fromSide": "right", "toSide": "left"},
+    {"id": "e3", "fromNode": "parser", "toNode": "compliance", "fromSide": "right", "toSide": "left"},
+    {"id": "e4", "fromNode": "risk", "toNode": "summarizer", "fromSide": "right", "toSide": "left"},
+    {"id": "e5", "fromNode": "compliance", "toNode": "summarizer", "fromSide": "right", "toSide": "left"},
+    {"id": "e6", "fromNode": "summarizer", "toNode": "output", "fromSide": "right", "toSide": "left"}
+  ]
+}

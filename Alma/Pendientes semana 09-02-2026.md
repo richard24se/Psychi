@@ -1,0 +1,7 @@
+- [ ] Sacar pasaporte
+- [ ] Terminar cursos de Globant
+- [ ] Entrevista con BCP
+- [ ] Pago de tarjetas y servicios
+- [ ] Carding a mi bebé neto 
+- [ ] Comida de neto pedir 
+- [ ] 

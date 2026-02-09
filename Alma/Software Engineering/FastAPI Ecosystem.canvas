@@ -1,0 +1,35 @@
+{
+	"nodes": [
+		{"id": "center", "x": 0, "y": 0, "width": 250, "height": 100, "type": "text", "text": "# FastAPI\n**From Zero to Hero**", "color": "4"},
+		
+		{"id": "basics", "x": -400, "y": -250, "width": 200, "height": 80, "type": "file", "file": "Software Engineering/Backend/FastAPI Zero to Hero.md#hello-world"},
+		{"id": "basics-label", "x": -400, "y": -160, "width": 200, "height": 40, "type": "text", "text": "**Basics**\nRoutes, Params"},
+		
+		{"id": "pydantic", "x": 0, "y": -300, "width": 200, "height": 80, "type": "text", "text": "## Pydantic\nValidación\nSchemas\nSettings"},
+		
+		{"id": "di", "x": 400, "y": -250, "width": 200, "height": 80, "type": "text", "text": "## Dependency Injection\nDepends()\nDB Sessions\nAuth"},
+		
+		{"id": "async", "x": -400, "y": 150, "width": 200, "height": 80, "type": "file", "file": "Software Engineering/Python/AsyncIO Deep Dive.md"},
+		{"id": "async-label", "x": -400, "y": 240, "width": 200, "height": 40, "type": "text", "text": "**AsyncIO**\nCoroutines"},
+		
+		{"id": "db", "x": 0, "y": 200, "width": 200, "height": 80, "type": "file", "file": "Software Engineering/Data/SQLAlchemy Async.md"},
+		{"id": "db-label", "x": 0, "y": 290, "width": 200, "height": 40, "type": "text", "text": "**SQLAlchemy**\nORM Async"},
+		
+		{"id": "cache", "x": 400, "y": 150, "width": 200, "height": 80, "type": "file", "file": "Software Engineering/Data/Redis Caching.md"},
+		{"id": "cache-label", "x": 400, "y": 240, "width": 200, "height": 40, "type": "text", "text": "**Redis**\nCaching"},
+		
+		{"id": "deploy", "x": 500, "y": 0, "width": 180, "height": 80, "type": "file", "file": "Software Engineering/DevOps/Docker Containerization.md"},
+		
+		{"id": "arch", "x": -500, "y": 0, "width": 180, "height": 80, "type": "file", "file": "Software Engineering/Architecture/Clean Architecture.md"}
+	],
+	"edges": [
+		{"id": "e1", "fromNode": "center", "fromSide": "top", "toNode": "basics", "toSide": "bottom"},
+		{"id": "e2", "fromNode": "center", "fromSide": "top", "toNode": "pydantic", "toSide": "bottom"},
+		{"id": "e3", "fromNode": "center", "fromSide": "top", "toNode": "di", "toSide": "bottom"},
+		{"id": "e4", "fromNode": "center", "fromSide": "bottom", "toNode": "async", "toSide": "top"},
+		{"id": "e5", "fromNode": "center", "fromSide": "bottom", "toNode": "db", "toSide": "top"},
+		{"id": "e6", "fromNode": "center", "fromSide": "bottom", "toNode": "cache", "toSide": "top"},
+		{"id": "e7", "fromNode": "center", "fromSide": "right", "toNode": "deploy", "toSide": "left"},
+		{"id": "e8", "fromNode": "center", "fromSide": "left", "toNode": "arch", "toSide": "right"}
+	]
+}

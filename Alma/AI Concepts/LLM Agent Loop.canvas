@@ -1,0 +1,24 @@
+{
+	"nodes":[
+		{"id":"center","x":0,"y":0,"width":220,"height":100,"type":"text","text":"# LLM Agent\n**Autonomous AI**","color":"4"},
+		{"id":"user","x":-400,"y":0,"width":150,"height":80,"type":"text","text":"## User\n\"Book a flight\nto Lima\"","color":"1"},
+		{"id":"reason","x":0,"y":-200,"width":200,"height":100,"type":"text","text":"## 🧠 Reason\nThink step by step\nPlan actions\nCoT / ReAct","color":"2"},
+		{"id":"act","x":300,"y":-100,"width":180,"height":100,"type":"text","text":"## 🔧 Act\nCall tools\nExecute actions\nGet results","color":"3"},
+		{"id":"observe","x":300,"y":100,"width":180,"height":100,"type":"text","text":"## 👀 Observe\nProcess results\nUpdate context\nDecide next","color":"5"},
+		{"id":"tools","x":500,"y":0,"width":150,"height":120,"type":"text","text":"## Tools 🛠️\n- Web search\n- Calculator\n- API calls\n- Code exec","color":"6"},
+		{"id":"react","x":-200,"y":200,"width":120,"height":60,"type":"file","file":"AI Concepts/Agents/ReAct Pattern.md","color":"2"},
+		{"id":"cot","x":0,"y":200,"width":120,"height":60,"type":"file","file":"AI Concepts/Agents/Chain of Thought.md","color":"2"},
+		{"id":"multi","x":200,"y":200,"width":120,"height":60,"type":"file","file":"AI Concepts/Agents/Multi-Agent Systems.md","color":"3"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"user","fromSide":"right","toNode":"center","toSide":"left"},
+		{"id":"e2","fromNode":"center","fromSide":"top","toNode":"reason","toSide":"bottom"},
+		{"id":"e3","fromNode":"reason","fromSide":"right","toNode":"act","toSide":"left"},
+		{"id":"e4","fromNode":"act","fromSide":"bottom","toNode":"observe","toSide":"top"},
+		{"id":"e5","fromNode":"observe","fromSide":"left","toNode":"center","toSide":"right"},
+		{"id":"e6","fromNode":"act","fromSide":"right","toNode":"tools","toSide":"left"},
+		{"id":"e7","fromNode":"center","fromSide":"bottom","toNode":"react","toSide":"top"},
+		{"id":"e8","fromNode":"center","fromSide":"bottom","toNode":"cot","toSide":"top"},
+		{"id":"e9","fromNode":"center","fromSide":"bottom","toNode":"multi","toSide":"top"}
+	]
+}

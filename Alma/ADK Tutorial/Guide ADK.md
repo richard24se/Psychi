@@ -48,13 +48,26 @@ Deployment, testing, monitoring, security, best practices.
 
 ---
 
+### [Level 5 - Real World Use Cases](Level%205%20-%20Use%20Cases/) 💼
+Casos de uso empresariales completos con código.
+1. [Sistema de Detección de Fraudes](Level%205%20-%20Use%20Cases/01_fraud_detection.md) - Banca
+2. [Atención al Cliente Inteligente](Level%205%20-%20Use%20Cases/02_customer_service.md) - Soporte
+3. [Sistema de Reclutamiento](Level%205%20-%20Use%20Cases/03_recruitment_system.md) - RRHH
+4. [Análisis Financiero](Level%205%20-%20Use%20Cases/04_financial_analysis.md) - Trading
+5. [Sistema Legal](Level%205%20-%20Use%20Cases/05_legal_assistant.md) - Contratos
+
+---
+
 ## Quick Start
 
 ```bash
 # Instalar ADK
 pip install google-adk
 
-# Crear y ejecutar agente
+# Crear proyecto
+adk init mi_proyecto
+
+# Ejecutar agente
 adk run mi_agente
 ```
 
@@ -62,10 +75,32 @@ adk run mi_agente
 
 - Python 3.10+
 - Cuenta Google Cloud (para Gemini API)
-- `GOOGLE_API_KEY` configurado
+- `GOOGLE_API_KEY` o `GOOGLE_GENAI_API_KEY` configurado
+
+## Arquitectura General
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    ADK Architecture                              │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  User ──→ Agent ──→ Tools ──→ External APIs                    │
+│              │                                                   │
+│              ├──→ Sub-Agents                                    │
+│              │                                                   │
+│              ├──→ Memory (Sessions, State)                      │
+│              │                                                   │
+│              └──→ LLM (Gemini, GPT, Claude)                     │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+```
 
 ## Recursos Oficiales
 
 - [Documentación ADK](https://google.github.io/adk-docs/)
 - [GitHub ADK Python](https://github.com/google/adk-python)
 - [Vertex AI](https://cloud.google.com/vertex-ai)
+
+---
+
+*"Build AI agents that think, plan, and act."*
