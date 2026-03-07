@@ -1,95 +1,47 @@
-# Azure Functions ⚡
+# Azure Functions 🔵
 
-> Serverless en Azure con Python.
-
----
-
-## Estructura
-
-```
-function_app/
-├── function_app.py
-├── host.json
-├── requirements.txt
-└── local.settings.json
-```
+> Serverless compute en Microsoft Azure.
 
 ---
 
-## HTTP Trigger
+## Python Function
 
 ```python
 import azure.functions as func
+import json
 import logging
 
 app = func.FunctionApp()
 
+@app.route(route="users", methods=["GET"])
+def get_users(req: func.HttpRequest) -> func.HttpResponse:
+    logging.info("Getting users")
+    users = fetch_users()
+    return func.HttpResponse(json.dumps(users), mimetype="application/json")
 
-@app.function_name(name="HttpTrigger")
-@app.route(route="hello", methods=["GET", "POST"])
-def hello(req: func.HttpRequest) -> func.HttpResponse:
-    logging.info('Python HTTP trigger processed a request.')
-    
-    name = req.params.get('name')
-    if not name:
-        try:
-            req_body = req.get_json()
-            name = req_body.get('name')
-        except ValueError:
-            pass
-    
-    if name:
-        return func.HttpResponse(f"Hello, {name}!")
-    
-    return func.HttpResponse(
-        "Pass a name in the query string or request body",
-        status_code=400
-    )
+@app.timer_trigger(schedule="0 */5 * * * *", arg_name="timer")
+def cleanup_task(timer: func.TimerRequest):
+    logging.info("Running cleanup...")
+    cleanup_old_records()
 ```
 
 ---
 
-## Timer Trigger
+## Azure vs AWS vs GCP
 
-```python
-@app.function_name(name="ScheduledTask")
-@app.schedule(
-    schedule="0 */5 * * * *",  # Every 5 minutes
-    arg_name="timer",
-    run_on_startup=False
-)
-def scheduled_task(timer: func.TimerRequest):
-    if timer.past_due:
-        logging.info('Timer is past due!')
-    
-    logging.info('Running scheduled task')
-```
-
----
-
-## Blob Trigger
-
-```python
-@app.function_name(name="BlobProcessor")
-@app.blob_trigger(
-    arg_name="blob",
-    path="container/{name}",
-    connection="AzureWebJobsStorage"
-)
-def process_blob(blob: func.InputStream):
-    logging.info(f"Blob trigger: {blob.name}, {blob.length} bytes")
-    content = blob.read()
-```
+| Feature | Azure Functions | AWS Lambda | Cloud Run |
+|---------|----------------|------------|-----------|
+| Triggers | HTTP, Timer, Blob | API GW, S3, SQS | HTTP |
+| Cold start | ~1-3s | ~0.5-2s | ~1-5s |
+| Free tier | 1M req/month | 1M req/month | 2M req/month |
 
 ---
 
 ## Conceptos Relacionados
 
-- [[AWS Lambda]] - AWS equivalent
-- [[GCP Cloud Run]] - GCP
-- [[Azure Overview]] - Azure services
-- [[Software Engineering]] - Índice
+- [[AWS Lambda Functions]] - AWS Lambda
+- [[GCP Cloud Run]] - Cloud Run
 
 ---
 
-*"Serverless on Azure."*
+*"Azure Functions: serverless for the Microsoft ecosystem."*

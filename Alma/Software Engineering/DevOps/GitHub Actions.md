@@ -1,6 +1,6 @@
-# GitHub Actions 🔧
+# GitHub Actions 🔄
 
-> CI/CD con GitHub Actions.
+> CI/CD con GitHub Actions: workflows, jobs, y secrets.
 
 ---
 
@@ -8,17 +8,29 @@
 
 ```yaml
 # .github/workflows/ci.yml
-name: CI
+name: CI Pipeline
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   pull_request:
     branches: [main]
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: test_db
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     
     steps:
       - uses: actions/checkout@v4
@@ -26,76 +38,40 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
+          cache: 'pip'
       
       - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
+        run: pip install -r requirements.txt
       
       - name: Run tests
-        run: pytest --cov=src
-```
+        run: pytest --cov --junitxml=results.xml
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_db
+      
+      - name: Upload coverage
+        uses: codecov/codecov-action@v3
 
----
-
-## Matrix Build
-
-```yaml
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ['3.10', '3.11', '3.12']
-    
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python-version }}
-      - run: pytest
-```
-
----
-
-## Secrets y Deploy
-
-```yaml
-jobs:
   deploy:
     needs: test
     runs-on: ubuntu-latest
-    
+    if: github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
-      
       - name: Deploy
-        env:
-          API_KEY: ${{ secrets.API_KEY }}
         run: ./deploy.sh
-```
-
----
-
-## Cache
-
-```yaml
-- name: Cache pip
-  uses: actions/cache@v3
-  with:
-    path: ~/.cache/pip
-    key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
 ```
 
 ---
 
 ## Conceptos Relacionados
 
-- [[CI-CD Pipelines]] - CI/CD
-- [[Docker Containerization]] - Docker
-- [[Test Coverage]] - Coverage
-- [[Software Engineering]] - Índice
+- [[Jenkins Pipelines]] - Jenkins
+- [[Harness CICD]] - Harness
+- [[Docker Multi-Stage Builds]] - Docker CI
 
 ---
 
-*"Automate everything."*
+*"GitHub Actions: CI/CD where your code lives."*

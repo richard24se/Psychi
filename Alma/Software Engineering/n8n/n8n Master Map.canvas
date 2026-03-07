@@ -1,0 +1,17 @@
+{
+	"nodes":[
+		{"id":"fund","type":"text","text":"## 01. Fundamentals\n- [[n8n Architecture]]\n- [[n8n Installation]]\n- [[n8n Core Concepts]]","x":-400,"y":-300,"width":250,"height":150,"color":"2"},
+		{"id":"nodes","type":"text","text":"## 02. Nodes\n- [[n8n Trigger Nodes]]\n- [[n8n Action Nodes]]\n- [[n8n Flow Control]]\n- [[n8n Code Nodes]]\n- [[n8n AI Nodes]]","x":400,"y":-300,"width":250,"height":200,"color":"3"},
+		{"id":"use","type":"text","text":"## 04. Use Cases\n- [[n8n Lead Capture CRM]]\n- [[n8n RAG Chatbot]]\n- [[n8n ETL Pipelines]]","x":400,"y":300,"width":250,"height":150,"color":"5"},
+		{"id":"patt","type":"text","text":"## 03. Patterns\n- [[n8n Error Handling]]\n- [[n8n Sub-Workflows]]\n- [[n8n Webhook Patterns]]","x":-620,"y":350,"width":250,"height":150,"color":"4"},
+		{"id":"prod","type":"text","text":"## 05. Production\n- [[n8n Deployment]]\n- [[n8n Security]]\n- [[n8n Monitoring]]","x":-150,"y":450,"width":250,"height":150,"color":"6"},
+		{"id":"core","type":"text","text":"# n8n Ecosystem\nGlobal View","x":-150,"y":80,"width":340,"height":100,"color":"1"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"core","fromSide":"top","toNode":"fund","toSide":"bottom"},
+		{"id":"e2","fromNode":"core","fromSide":"top","toNode":"nodes","toSide":"bottom"},
+		{"id":"e3","fromNode":"core","fromSide":"bottom","toNode":"patt","toSide":"top"},
+		{"id":"e4","fromNode":"core","fromSide":"bottom","toNode":"use","toSide":"top"},
+		{"id":"e5","fromNode":"core","fromSide":"bottom","toNode":"prod","toSide":"top"}
+	]
+}

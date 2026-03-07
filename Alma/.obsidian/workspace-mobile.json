@@ -34,6 +34,16 @@
               "icon": "lucide-file",
               "title": "OpenTelemetry"
             }
+          },
+          {
+            "id": "57b45690d6afe1fa",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
           }
         ]
       }
@@ -182,8 +192,8 @@
   },
   "active": "44337afb3ae64091",
   "lastOpenFiles": [
-    "Software Engineering/SOLID/01-Single Responsibility Principle.md",
     "Pendientes semana 09-02-2026.md",
+    "Software Engineering/SOLID/01-Single Responsibility Principle.md",
     "AI Concepts/LLM/System Prompts.md",
     "AI Concepts/LLM/Token Counting.md",
     "AI Concepts/LLM/Few-Shot Prompting.md",

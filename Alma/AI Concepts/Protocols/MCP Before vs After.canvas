@@ -1,0 +1,187 @@
+{
+  "nodes": [
+    {
+      "id": "title_before",
+      "type": "text",
+      "text": "# ❌ ANTES de MCP\nN × M integraciones custom",
+      "x": -500,
+      "y": -250,
+      "width": 250,
+      "height": 60,
+      "color": "2"
+    },
+    {
+      "id": "claude_b",
+      "type": "text",
+      "text": "Claude",
+      "x": -500,
+      "y": -170,
+      "width": 100,
+      "height": 40,
+      "color": "4"
+    },
+    {
+      "id": "gpt_b",
+      "type": "text",
+      "text": "GPT",
+      "x": -500,
+      "y": -110,
+      "width": 100,
+      "height": 40,
+      "color": "5"
+    },
+    {
+      "id": "gemini_b",
+      "type": "text",
+      "text": "Gemini",
+      "x": -500,
+      "y": -50,
+      "width": 100,
+      "height": 40,
+      "color": "6"
+    },
+    {
+      "id": "custom1",
+      "type": "text",
+      "text": "Custom API 1",
+      "x": -330,
+      "y": -170,
+      "width": 130,
+      "height": 40,
+      "color": "2"
+    },
+    {
+      "id": "custom2",
+      "type": "text",
+      "text": "Custom API 2",
+      "x": -330,
+      "y": -110,
+      "width": 130,
+      "height": 40,
+      "color": "2"
+    },
+    {
+      "id": "custom3",
+      "type": "text",
+      "text": "Custom API 3",
+      "x": -330,
+      "y": -50,
+      "width": 130,
+      "height": 40,
+      "color": "2"
+    },
+    {
+      "id": "db_b",
+      "type": "text",
+      "text": "🗄️ DB",
+      "x": -140,
+      "y": -170,
+      "width": 80,
+      "height": 40,
+      "color": "1"
+    },
+    {
+      "id": "api_b",
+      "type": "text",
+      "text": "🌐 API",
+      "x": -140,
+      "y": -110,
+      "width": 80,
+      "height": 40,
+      "color": "1"
+    },
+    {
+      "id": "files_b",
+      "type": "text",
+      "text": "📁 Files",
+      "x": -140,
+      "y": -50,
+      "width": 80,
+      "height": 40,
+      "color": "1"
+    },
+    {
+      "id": "title_after",
+      "type": "text",
+      "text": "# ✅ DESPUÉS de MCP\n1 protocolo universal",
+      "x": -500,
+      "y": 40,
+      "width": 250,
+      "height": 60,
+      "color": "6"
+    },
+    {
+      "id": "claude_a",
+      "type": "text",
+      "text": "Claude",
+      "x": -500,
+      "y": 120,
+      "width": 100,
+      "height": 40,
+      "color": "4"
+    },
+    {
+      "id": "gpt_a",
+      "type": "text",
+      "text": "GPT",
+      "x": -500,
+      "y": 180,
+      "width": 100,
+      "height": 40,
+      "color": "5"
+    },
+    {
+      "id": "gemini_a",
+      "type": "text",
+      "text": "Gemini",
+      "x": -500,
+      "y": 240,
+      "width": 100,
+      "height": 40,
+      "color": "6"
+    },
+    {
+      "id": "mcp_hub",
+      "type": "text",
+      "text": "# 🔌 MCP\nProtocol Layer\nJSON-RPC 2.0",
+      "x": -310,
+      "y": 140,
+      "width": 170,
+      "height": 100,
+      "color": "3"
+    },
+    {
+      "id": "server_a",
+      "type": "text",
+      "text": "# ⚙️ MCP Server\nTools + Resources\n+ Prompts",
+      "x": -80,
+      "y": 140,
+      "width": 170,
+      "height": 100,
+      "color": "6"
+    },
+    {
+      "id": "systems",
+      "type": "text",
+      "text": "# 🗄️🌐📁\nDB / API / Files\nAny system",
+      "x": 150,
+      "y": 140,
+      "width": 160,
+      "height": 100,
+      "color": "1"
+    }
+  ],
+  "edges": [
+    {"id": "b1", "fromNode": "claude_b", "toNode": "custom1", "fromSide": "right", "toSide": "left"},
+    {"id": "b2", "fromNode": "gpt_b", "toNode": "custom2", "fromSide": "right", "toSide": "left"},
+    {"id": "b3", "fromNode": "gemini_b", "toNode": "custom3", "fromSide": "right", "toSide": "left"},
+    {"id": "b4", "fromNode": "custom1", "toNode": "db_b", "fromSide": "right", "toSide": "left"},
+    {"id": "b5", "fromNode": "custom2", "toNode": "api_b", "fromSide": "right", "toSide": "left"},
+    {"id": "b6", "fromNode": "custom3", "toNode": "files_b", "fromSide": "right", "toSide": "left"},
+    {"id": "a1", "fromNode": "claude_a", "toNode": "mcp_hub", "fromSide": "right", "toSide": "left"},
+    {"id": "a2", "fromNode": "gpt_a", "toNode": "mcp_hub", "fromSide": "right", "toSide": "left"},
+    {"id": "a3", "fromNode": "gemini_a", "toNode": "mcp_hub", "fromSide": "right", "toSide": "left"},
+    {"id": "a4", "fromNode": "mcp_hub", "toNode": "server_a", "fromSide": "right", "toSide": "left"},
+    {"id": "a5", "fromNode": "server_a", "toNode": "systems", "fromSide": "right", "toSide": "left"}
+  ]
+}

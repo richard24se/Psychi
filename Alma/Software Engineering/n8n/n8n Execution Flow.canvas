@@ -1,0 +1,89 @@
+{
+	"nodes": [
+		{
+			"id": "node1",
+			"x": -400,
+			"y": -200,
+			"width": 300,
+			"height": 60,
+			"type": "text",
+			"text": "# n8n Execution Lifecycle"
+		},
+		{
+			"id": "node2",
+			"x": -400,
+			"y": -50,
+			"width": 200,
+			"height": 100,
+			"type": "text",
+			"text": "## Trigger\n- Webhook\n- Cron\n- Event"
+		},
+		{
+			"id": "node3",
+			"x": -100,
+			"y": -50,
+			"width": 200,
+			"height": 100,
+			"type": "text",
+			"text": "## Start Execution\n- Create Execution ID\n- Status: Running"
+		},
+		{
+			"id": "node4",
+			"x": 200,
+			"y": -50,
+			"width": 200,
+			"height": 100,
+			"type": "text",
+			"text": "## Node Execution\n- Process Data\n- Run Logic\n- Output Items"
+		},
+		{
+			"id": "node5",
+			"x": 500,
+			"y": -50,
+			"width": 200,
+			"height": 100,
+			"type": "text",
+			"text": "## Finish\n- Status: Success/Error\n- Save to DB"
+		},
+		{
+			"id": "node6",
+			"x": 200,
+			"y": 100,
+			"width": 200,
+			"height": 80,
+			"type": "text",
+			"text": "## Error Handler\n- (Optional)\n- Run Error Workflow"
+		}
+	],
+	"edges": [
+		{
+			"id": "edge1",
+			"fromNode": "node2",
+			"fromSide": "right",
+			"toNode": "node3",
+			"toSide": "left"
+		},
+		{
+			"id": "edge2",
+			"fromNode": "node3",
+			"fromSide": "right",
+			"toNode": "node4",
+			"toSide": "left"
+		},
+		{
+			"id": "edge3",
+			"fromNode": "node4",
+			"fromSide": "right",
+			"toNode": "node5",
+			"toSide": "left"
+		},
+		{
+			"id": "edge4",
+			"fromNode": "node4",
+			"fromSide": "bottom",
+			"toNode": "node6",
+			"toSide": "top",
+			"label": "On Error"
+		}
+	]
+}

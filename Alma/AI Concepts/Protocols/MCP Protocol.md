@@ -2,6 +2,9 @@
 
 > Protocolo para conectar LLMs con herramientas externas.
 
+> [!TIP]
+> Para una guía completa Zero to Hero, ver [[MCP - Zero to Hero Guide]].
+
 ---
 
 ## Arquitectura
@@ -11,57 +14,54 @@
 │                    MCP Architecture                              │
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                  │
-│  Host App (Claude Desktop)                                      │
+│  Host App (Claude Desktop, Cursor, ADK)                         │
 │       ↓                                                         │
 │  MCP Client ←──JSON-RPC──→ MCP Server                          │
 │                              ↓                                  │
-│                          Resources                              │
-│                          Tools                                  │
-│                          Prompts                                │
+│                          Resources (datos read-only)            │
+│                          Tools (funciones ejecutables)          │
+│                          Prompts (templates)                    │
 │                                                                  │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## Server
+## Quick Start con FastMCP
 
 ```python
-# mcp_server.py
-from mcp.server import MCPServer
-from mcp.types import Tool, Resource
+# server.py
+from fastmcp import FastMCP
+
+mcp = FastMCP("mi-server")
 
 
-server = MCPServer("my-server")
-
-
-@server.tool("search_database")
-async def search_database(query: str) -> str:
+@mcp.tool()
+def buscar(query: str) -> str:
     """Busca en la base de datos."""
-    results = await db.search(query)
-    return json.dumps(results)
+    return f"Resultados para: {query}"
 
 
-@server.resource("user://{user_id}")
-async def get_user(user_id: str) -> dict:
-    """Obtiene información de usuario."""
-    return await db.get_user(user_id)
+@mcp.resource("config://app")
+def get_config() -> str:
+    """Configuración de la app."""
+    return '{"version": "1.0"}'
 
 
 if __name__ == "__main__":
-    server.run()
+    mcp.run()
 ```
 
 ---
 
-## Config
+## Configurar en Claude Desktop
 
 ```json
 {
   "mcpServers": {
-    "my-server": {
+    "mi-server": {
       "command": "python",
-      "args": ["mcp_server.py"],
+      "args": ["server.py"],
       "env": {
         "DATABASE_URL": "postgres://..."
       }
@@ -72,13 +72,25 @@ if __name__ == "__main__":
 
 ---
 
+## Componentes
+
+| Componente | Descripción |
+|------------|-------------|
+| **Tools** | Funciones que el LLM puede ejecutar |
+| **Resources** | Datos read-only (URIs) |
+| **Prompts** | Templates de mensajes reutilizables |
+
+---
+
 ## Conceptos Relacionados
 
+- [[MCP - Zero to Hero Guide]] - Guía completa
 - [[A2A Protocol]] - Agent to Agent
 - [[Tool Use Patterns]] - Uso de tools
-- [[LangGraph Multi-Agent]] - Orquestación
+- [[ADK Tutorial/Level 3 - Advanced/05_mcp_y_a2a]] - MCP en ADK
 - [[AI Concepts]] - Índice
 
 ---
 
 *"Connect LLMs to the world."*
+

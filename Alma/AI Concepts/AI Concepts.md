@@ -30,8 +30,8 @@ Los cimientos de la inteligencia artificial:
 - [[Unsupervised Learning]]
 - [[Reinforcement Learning]]
 - [[Neural Networks Fundamentals]]
-- [[Deep Learning Overview]]
 - [[Transformers Architecture]]
+- [[Deep Learning Fundamentals]]
 
 ### 2. LLM Deep Dive
 Cómo funcionan los modelos de lenguaje:
@@ -40,10 +40,12 @@ Cómo funcionan los modelos de lenguaje:
 - [[Prompt Engineering]]
 - [[Context Window Management]]
 - [[Temperature and Sampling]]
-- [[Token Optimization]]
-- [[Fine-Tuning LLMs]]
+- [[Token Counting]]
+- [[Fine-Tuning Basics]]
 - [[Structured Outputs]]
 - [[Streaming Responses]]
+- [[Few-Shot Prompting]]
+- [[System Prompts]]
 
 ### 3. Agent Patterns
 Arquitecturas de agentes inteligentes:
@@ -54,8 +56,10 @@ Arquitecturas de agentes inteligentes:
 - [[Multi-Agent Systems]]
 - [[Agent Memory Systems]]
 - [[Tool Use Patterns]]
-- [[Planning and Reasoning]]
+- [[Planning Agents]]
 - [[Self-Reflection Agents]]
+- [[Agent Orchestration Patterns]]
+- [[Agent Tools Design]]
 
 ### 4. RAG & Retrieval
 Aumentar LLMs con datos propios:
@@ -66,42 +70,49 @@ Aumentar LLMs con datos propios:
 - [[Vector Databases]]
 - [[Hybrid Search]]
 - [[Reranking]]
+- [[Semantic Search]]
+- [[Query Expansion]]
 
-### 5. SDKs & APIs ⭐ NEW
+### 5. SDKs & APIs
 Implementación con SDKs oficiales:
 
-- [[Google GenAI SDK]] - Gemini API
-- [[Azure OpenAI SDK]] - GPT en Azure
-- [[LangGraph Multi-Agent]] - Orquestación de agentes
+- [[Google GenAI SDK]]
+- [[Azure OpenAI SDK]]
+- [[OpenAI SDK]]
+- [[Anthropic SDK]]
+- [[Google ADK]]
+- [[OpenAI Assistants API]]
+- [[Ollama]]
+- [[LiteLLM]]
 
 ### 6. Protocolos y Frameworks
 Herramientas del ecosistema AI:
 
-- [[MCP - Model Context Protocol]]
-- [[A2A - Agent to Agent Protocol]]
-- [[LangChain Overview]]
+- [[MCP Protocol]] · [[MCP - Zero to Hero Guide]]
+- [[A2A Protocol]]
 - [[LangGraph]]
+- [[LangGraph Multi-Agent]]
 - [[CrewAI Patterns]]
-- [[Google ADK]]
-- [[OpenAI Assistants API]]
-- [[Anthropic Claude Tools]]
 
 ### 7. Visuales (Canvas)
 Diagramas interactivos en Obsidian:
 
 - ![[AI Ecosystem.canvas]]
 - ![[RAG Pipeline.canvas]]
+- ![[LLM Agent Loop.canvas]]
 
 ### 8. MLOps & Production
 Llevar AI a producción:
 
+- [[ML Pipeline Design]]
 - [[Model Versioning]]
 - [[Feature Stores]]
 - [[Model Monitoring]]
 - [[A-B Testing for ML]]
-- [[ML Pipeline Design]]
 - [[Guardrails AI]]
-- [[Evaluation Metrics]]
+- [[LLM Evaluation]]
+- [[LLM Cost Optimization]]
+- [[Prompt Testing]]
 
 ---
 
@@ -109,10 +120,14 @@ Llevar AI a producción:
 
 AI y Software Engineering van de la mano:
 
-- [[Software Engineering]] - Fundamentos de ingeniería
-- [[Clean Architecture]] - Arquitectura para sistemas AI
-- [[Event-Driven Architecture]] - Sistemas reactivos
-- [[Microservices Architecture]] - Escalabilidad
+- [[Guide Conceptos AI]] - Guía rápida RAG/MCP/A2A
+- [[LLM Fundamentals]] - Fundamentos LLM
+- [[RAG Architecture]] - RAG en producción
+- [[LangChain Framework]] - LangChain
+- [[AI Agents and Multi-Agent Systems]] - Agentes multi
+- [[MLOps Pipeline]] - MLOps
+- [[Clean Architecture]] - Arquitectura limpia
+- [[Microservices Architecture]] - Microservicios
 
 ---
 
@@ -122,6 +137,7 @@ AI y Software Engineering van de la mano:
 - [OpenAI Documentation](https://platform.openai.com/docs)
 - [LangChain Documentation](https://python.langchain.com/)
 - [Anthropic Claude Docs](https://docs.anthropic.com/)
+- [Google AI for Developers](https://ai.google.dev/)
 
 ---
 

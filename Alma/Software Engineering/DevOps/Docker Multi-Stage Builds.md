@@ -1,100 +1,84 @@
-# Docker Multi-Stage Builds 🏗️
+# Docker Multi-Stage Builds 🐳
 
-> Optimizar imágenes Docker.
-
----
-
-## Problema
-
-```dockerfile
-# Sin multi-stage: imagen grande
-FROM python:3.11
-
-WORKDIR /app
-COPY . .
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Incluye todo: build tools, cache, etc.
-# Resultado: ~1GB+
-```
+> Imágenes Docker optimizadas con multi-stage builds.
 
 ---
 
-## Con Multi-Stage
+## Multi-Stage Build
 
 ```dockerfile
-# Stage 1: Builder
-FROM python:3.11 AS builder
-
+# Stage 1: Build
+FROM python:3.12 AS builder
 WORKDIR /app
-
-# Instalar dependencias en virtual env
-RUN python -m venv /opt/venv
-ENV PATH="/opt/venv/bin:$PATH"
-
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --target=/app/deps -r requirements.txt
+COPY . .
 
-
-# Stage 2: Runtime (imagen final)
-FROM python:3.11-slim
-
+# Stage 2: Runtime (imagen final pequeña)
+FROM python:3.12-slim
 WORKDIR /app
-
-# Copiar solo el venv
-COPY --from=builder /opt/venv /opt/venv
-ENV PATH="/opt/venv/bin:$PATH"
-
-# Copiar código
-COPY ./src ./src
-
-# Usuario no-root
-RUN useradd -m appuser
-USER appuser
-
-CMD ["python", "-m", "src.main"]
-# Resultado: ~200MB
+COPY --from=builder /app/deps /usr/local/lib/python3.12/site-packages/
+COPY --from=builder /app .
+EXPOSE 8000
+CMD ["gunicorn", "-w", "4", "-b", "0.0.0.0:8000", "app:create_app()"]
 ```
 
 ---
 
-## Con uv (Más Rápido)
+## Go Multi-Stage
 
 ```dockerfile
-FROM ghcr.io/astral-sh/uv:python3.11-bookworm-slim AS builder
-
+FROM golang:1.22 AS builder
 WORKDIR /app
-COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-dev
+COPY go.* ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -o /server ./cmd/server
 
-
-FROM python:3.11-slim
-WORKDIR /app
-COPY --from=builder /app/.venv /app/.venv
-ENV PATH="/app/.venv/bin:$PATH"
-COPY ./src ./src
-CMD ["python", "-m", "src.main"]
+FROM gcr.io/distroless/static-debian12
+COPY --from=builder /server /server
+EXPOSE 8080
+CMD ["/server"]
+# Imagen final: ~10MB vs ~1GB
 ```
 
 ---
 
-## Comparison
+## Optimizaciones
 
-| Standard | Multi-Stage |
-|----------|-------------|
-| ~1GB | ~200MB |
-| Build tools included | Only runtime |
-| Slower pulls | Fast deploys |
+```dockerfile
+# 1. Ordenar por frecuencia de cambio (cache layers)
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+
+# 2. .dockerignore
+# .git, node_modules, __pycache__, .env, venv
+
+# 3. Non-root user
+RUN adduser --disabled-password appuser
+USER appuser
+```
+
+---
+
+## Tamaños
+
+| Base Image | Tamaño |
+|-----------|--------|
+| `python:3.12` | ~1GB |
+| `python:3.12-slim` | ~150MB |
+| `python:3.12-alpine` | ~50MB |
+| `distroless` | ~20MB |
 
 ---
 
 ## Conceptos Relacionados
 
-- [[Docker Containerization]] - Docker
-- [[Kubernetes Basics]] - K8s
-- [[CI-CD Pipelines]] - CI/CD
-- [[Software Engineering]] - Índice
+- [[Kubernetes Deployments]] - K8s
+- [[Flask Deployment]] - Flask deploy
+- [[Docker Compose Production]] - Compose
 
 ---
 
-*"Smaller images, faster deploys."*
+*"Multi-stage: build fat, ship thin."*

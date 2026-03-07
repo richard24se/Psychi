@@ -1,0 +1,17 @@
+{
+	"nodes":[
+		{"id":"node1","x":-400,"y":-200,"width":250,"height":60,"type":"text","text":"# n8n Architecture"},
+		{"id":"node2","x":-400,"y":0,"width":250,"height":150,"type":"text","text":"## Main Instance\n- Editor UI\n- API\n- Webhook Listener\n- Workflow Engine"},
+		{"id":"node3","x":0,"y":0,"width":250,"height":150,"type":"text","text":"## Database (Postgres)\n- Workflows\n- Credentials\n- Execution History"},
+		{"id":"node4","x":-400,"y":250,"width":250,"height":100,"type":"text","text":"## Redis\n- Message Queue\n- Job Broker"},
+		{"id":"node5","x":0,"y":250,"width":250,"height":100,"type":"text","text":"## Workers\n- Execute Workflows\n- Scale Horizontally"},
+		{"id":"node6","x":-700,"y":0,"width":200,"height":100,"type":"text","text":"## Load Balancer\n- Nginx / Traefik\n- SSL Termination"}
+	],
+	"edges":[
+		{"id":"edge1","fromNode":"node2","fromSide":"right","toNode":"node3","toSide":"left","label":"Read/Write"},
+		{"id":"edge2","fromNode":"node2","fromSide":"bottom","toNode":"node4","toSide":"top","label":"Push Jobs"},
+		{"id":"edge3","fromNode":"node4","fromSide":"right","toNode":"node5","toSide":"left","label":"Pop Jobs"},
+		{"id":"edge4","fromNode":"node5","fromSide":"top","toNode":"node3","toSide":"bottom","label":"Update Status"},
+		{"id":"edge5","fromNode":"node6","fromSide":"right","toNode":"node2","toSide":"left","label":"HTTP Traffic"}
+	]
+}

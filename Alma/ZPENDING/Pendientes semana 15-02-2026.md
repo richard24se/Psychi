@@ -1,0 +1,2 @@
+- [ ] Imprimir declaración jurada de pasaporte perdido
+- [ ] Investigar cooling lipo

@@ -1,0 +1,11 @@
+- [x] Sacar pasaporte
+- [ ] Imprimir declaración jurada de pasaporte perdido
+- [x] Terminar cursos de Globant
+- [x] Entrevista con BCP
+- [x] Pago de tarjetas y servicios
+- [x] Carding a mi bebé neto 
+- [x] Comida de neto pedir 
+- [x] Pagar dinners
+- [x] Pagar dinners desgravamen
+- [x] Java de huevos 30
+- [ ] Investigar cooling lipo

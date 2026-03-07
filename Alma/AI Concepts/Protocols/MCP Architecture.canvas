@@ -1,0 +1,23 @@
+{
+	"nodes":[
+		{"id":"host","type":"text","text":"# 🖥️ Host App\nClaude Desktop\nCursor / Windsurf\nADK / LangChain","x":-500,"y":-40,"width":200,"height":130,"color":"1"},
+		{"id":"client","type":"text","text":"# 🔗 MCP Client\nJSON-RPC 2.0\nProtocol layer","x":-240,"y":-20,"width":180,"height":100,"color":"4"},
+		{"id":"server","type":"text","text":"# ⚙️ MCP Server\nFastMCP / SDK\nYour Python code","x":0,"y":-20,"width":180,"height":100,"color":"6"},
+		{"id":"tools","type":"text","text":"# 🔧 Tools\nFunctions LLM can call\n`@mcp.tool()`","x":250,"y":-140,"width":180,"height":100,"color":"5"},
+		{"id":"resources","type":"text","text":"# 📦 Resources\nRead-only data\n`@mcp.resource()`","x":250,"y":-20,"width":180,"height":100,"color":"3"},
+		{"id":"prompts","type":"text","text":"# 💬 Prompts\nMessage templates\n`@mcp.prompt()`","x":250,"y":100,"width":180,"height":100,"color":"2"},
+		{"id":"db","type":"text","text":"# 🗄️ Database\nPostgreSQL\nMongoDB","x":500,"y":-140,"width":160,"height":90,"color":"1"},
+		{"id":"api","type":"text","text":"# 🌐 External API\nREST / GraphQL","x":500,"y":-20,"width":160,"height":80,"color":"1"},
+		{"id":"files","type":"text","text":"# 📁 Files\nLocal / S3","x":500,"y":80,"width":160,"height":80,"color":"1"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"host","toNode":"client","fromSide":"right","toSide":"left","label":"stdio/SSE"},
+		{"id":"e2","fromNode":"client","toNode":"server","fromSide":"right","toSide":"left","label":"JSON-RPC"},
+		{"id":"e3","fromNode":"server","toNode":"tools","fromSide":"right","toSide":"left"},
+		{"id":"e4","fromNode":"server","toNode":"resources","fromSide":"right","toSide":"left"},
+		{"id":"e5","fromNode":"server","toNode":"prompts","fromSide":"right","toSide":"left"},
+		{"id":"e6","fromNode":"tools","toNode":"db","fromSide":"right","toSide":"left"},
+		{"id":"e7","fromNode":"resources","toNode":"api","fromSide":"right","toSide":"left"},
+		{"id":"e8","fromNode":"prompts","toNode":"files","fromSide":"right","toSide":"left"}
+	]
+}

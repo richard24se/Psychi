@@ -8,14 +8,14 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                   Query Expansion                                │
+│                   Query Expansion                               │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
+│                                                                 │
 │  Synonyms         │  LLM Generation    │  HyDE                  │
 │  ────────         │  ──────────────    │  ────                  │
 │  "car" → "auto"   │  Rewrite query     │  Generate hypothetical │
-│                   │  with variations    │  document, search it   │
-│                                                                  │
+│                   │  with variations    │  document, search it  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 

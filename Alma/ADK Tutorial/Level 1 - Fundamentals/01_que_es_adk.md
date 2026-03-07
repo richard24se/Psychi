@@ -31,7 +31,7 @@ Un **agente** es un LLM con:
 ├─────────────────────────────────────────────────┤
 │  Sessions • State • Memory • Streaming          │
 ├─────────────────────────────────────────────────┤
-│  Gemini • GPT • Claude (via LiteLLM)           │
+│  Gemini • GPT • Claude (via LiteLLM)            │
 └─────────────────────────────────────────────────┘
 ```
 

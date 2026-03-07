@@ -1,34 +1,28 @@
-# Django REST Framework 🔌
+# Django REST Framework 🔧
 
-> APIs REST profesionales con Django.
+> Construir APIs RESTful con DRF.
 
 ---
 
 ## Serializers
 
 ```python
-# serializers.py
 from rest_framework import serializers
-from .models import User, Post
-
 
 class UserSerializer(serializers.ModelSerializer):
+    full_name = serializers.SerializerMethodField()
+    
     class Meta:
         model = User
-        fields = ['id', 'email', 'name', 'created_at']
-        read_only_fields = ['created_at']
-
-
-class PostSerializer(serializers.ModelSerializer):
-    author = UserSerializer(read_only=True)
+        fields = ['id', 'username', 'email', 'full_name']
+        read_only_fields = ['id']
     
-    class Meta:
-        model = Post
-        fields = ['id', 'title', 'content', 'author', 'published']
+    def get_full_name(self, obj):
+        return f"{obj.first_name} {obj.last_name}"
     
-    def validate_title(self, value):
-        if len(value) < 5:
-            raise serializers.ValidationError("Title too short")
+    def validate_email(self, value):
+        if not value.endswith('@company.com'):
+            raise serializers.ValidationError("Email must be corporate")
         return value
 ```
 
@@ -37,28 +31,30 @@ class PostSerializer(serializers.ModelSerializer):
 ## ViewSets
 
 ```python
-# views.py
-from rest_framework import viewsets, permissions
+from rest_framework import viewsets, permissions, filters
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from .models import Post
-from .serializers import PostSerializer
 
-
-class PostViewSet(viewsets.ModelViewSet):
-    queryset = Post.objects.all()
-    serializer_class = PostSerializer
-    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
+class UserViewSet(viewsets.ModelViewSet):
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+    permission_classes = [permissions.IsAuthenticated]
+    filter_backends = [filters.SearchFilter, filters.OrderingFilter]
+    search_fields = ['username', 'email']
+    ordering_fields = ['created_at', 'username']
     
-    def perform_create(self, serializer):
-        serializer.save(author=self.request.user)
+    def get_queryset(self):
+        qs = super().get_queryset()
+        if not self.request.user.is_staff:
+            qs = qs.filter(is_active=True)
+        return qs
     
     @action(detail=True, methods=['post'])
-    def publish(self, request, pk=None):
-        post = self.get_object()
-        post.published = True
-        post.save()
-        return Response({'status': 'published'})
+    def activate(self, request, pk=None):
+        user = self.get_object()
+        user.is_active = True
+        user.save()
+        return Response({'status': 'activated'})
 ```
 
 ---
@@ -66,25 +62,58 @@ class PostViewSet(viewsets.ModelViewSet):
 ## Router
 
 ```python
-# urls.py
 from rest_framework.routers import DefaultRouter
-from .views import PostViewSet
 
 router = DefaultRouter()
-router.register('posts', PostViewSet)
+router.register(r'users', UserViewSet)
+router.register(r'books', BookViewSet)
 
-urlpatterns = router.urls
+urlpatterns = [
+    path('api/', include(router.urls)),
+]
+```
+
+---
+
+## Authentication
+
+```python
+# settings.py
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 20,
+}
+```
+
+---
+
+## Custom Permissions
+
+```python
+from rest_framework.permissions import BasePermission
+
+class IsOwnerOrReadOnly(BasePermission):
+    def has_object_permission(self, request, view, obj):
+        if request.method in ('GET', 'HEAD', 'OPTIONS'):
+            return True
+        return obj.owner == request.user
 ```
 
 ---
 
 ## Conceptos Relacionados
 
-- [[Django Overview]] - Framework base
-- [[FastAPI Zero to Hero]] - Alternativa async
-- [[API Versioning]] - Versionado
-- [[Software Engineering]] - Índice
+- [[Django ORM Deep Dive]] - ORM
+- [[Django Testing]] - Testing APIs
+- [[Django Security]] - Seguridad
+- [[FastAPI Zero to Hero]] - Alternativa
 
 ---
 
-*"Build APIs quickly and correctly."*
+*"DRF makes Django the best choice for REST APIs."*

@@ -1,0 +1,93 @@
+{
+  "nodes": [
+    {
+      "id": "llm",
+      "type": "text",
+      "text": "# 🤖 LLM\nClaude / GPT / Gemini",
+      "x": -400,
+      "y": 20,
+      "width": 180,
+      "height": 80,
+      "color": "1"
+    },
+    {
+      "id": "main",
+      "type": "text",
+      "text": "# 🏗️ Main Server\n`FastMCP(\"gateway\")`\nCompose & proxy",
+      "x": -140,
+      "y": 0,
+      "width": 200,
+      "height": 110,
+      "color": "6"
+    },
+    {
+      "id": "db_server",
+      "type": "text",
+      "text": "# 🗄️ DB Server\n`/db`\nquery, describe_table",
+      "x": 130,
+      "y": -120,
+      "width": 200,
+      "height": 100,
+      "color": "4"
+    },
+    {
+      "id": "weather_server",
+      "type": "text",
+      "text": "# 🌤️ Weather Server\n`/weather`\nget_forecast, alerts",
+      "x": 130,
+      "y": 10,
+      "width": 200,
+      "height": 100,
+      "color": "5"
+    },
+    {
+      "id": "file_server",
+      "type": "text",
+      "text": "# 📁 File Server\n`/files`\nread, write, list",
+      "x": 130,
+      "y": 140,
+      "width": 200,
+      "height": 100,
+      "color": "3"
+    },
+    {
+      "id": "postgres",
+      "type": "text",
+      "text": "# PostgreSQL",
+      "x": 400,
+      "y": -120,
+      "width": 130,
+      "height": 50,
+      "color": "2"
+    },
+    {
+      "id": "api_ext",
+      "type": "text",
+      "text": "# Weather API",
+      "x": 400,
+      "y": 30,
+      "width": 130,
+      "height": 50,
+      "color": "2"
+    },
+    {
+      "id": "s3",
+      "type": "text",
+      "text": "# AWS S3",
+      "x": 400,
+      "y": 160,
+      "width": 130,
+      "height": 50,
+      "color": "2"
+    }
+  ],
+  "edges": [
+    {"id": "e1", "fromNode": "llm", "toNode": "main", "fromSide": "right", "toSide": "left", "label": "MCP"},
+    {"id": "e2", "fromNode": "main", "toNode": "db_server", "fromSide": "right", "toSide": "left", "label": "mount"},
+    {"id": "e3", "fromNode": "main", "toNode": "weather_server", "fromSide": "right", "toSide": "left", "label": "mount"},
+    {"id": "e4", "fromNode": "main", "toNode": "file_server", "fromSide": "right", "toSide": "left", "label": "mount"},
+    {"id": "e5", "fromNode": "db_server", "toNode": "postgres", "fromSide": "right", "toSide": "left"},
+    {"id": "e6", "fromNode": "weather_server", "toNode": "api_ext", "fromSide": "right", "toSide": "left"},
+    {"id": "e7", "fromNode": "file_server", "toNode": "s3", "fromSide": "right", "toSide": "left"}
+  ]
+}

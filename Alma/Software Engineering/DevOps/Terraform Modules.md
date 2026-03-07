@@ -1,62 +1,54 @@
-# Terraform Modules 📦
+# Terraform Modules 🏗️
 
-> Código reutilizable para infraestructura.
+> Infrastructure as Code con Terraform modules para infraestructura reutilizable.
 
 ---
 
-## Estructura
+## Estructura de Módulo
 
 ```
 modules/
-├── vpc/
-│   ├── main.tf
-│   ├── variables.tf
-│   └── outputs.tf
-├── eks/
-│   ├── main.tf
-│   ├── variables.tf
-│   └── outputs.tf
-└── rds/
+└── vpc/
     ├── main.tf
     ├── variables.tf
-    └── outputs.tf
+    ├── outputs.tf
+    └── README.md
 ```
 
 ---
 
-## Module Definition
+## Module Básico
 
 ```hcl
+# modules/vpc/variables.tf
+variable "name" {
+  description = "VPC name"
+  type        = string
+}
+
+variable "cidr" {
+  description = "CIDR block"
+  type        = string
+  default     = "10.0.0.0/16"
+}
+
+variable "azs" {
+  description = "Availability zones"
+  type        = list(string)
+}
+
 # modules/vpc/main.tf
 resource "aws_vpc" "main" {
-  cidr_block           = var.cidr_block
-  enable_dns_hostnames = true
-  
-  tags = {
-    Name        = var.name
-    Environment = var.environment
-  }
+  cidr_block = var.cidr
+  tags = { Name = var.name }
 }
 
 resource "aws_subnet" "public" {
-  count             = length(var.public_subnets)
+  count             = length(var.azs)
   vpc_id            = aws_vpc.main.id
-  cidr_block        = var.public_subnets[count.index]
+  cidr_block        = cidrsubnet(var.cidr, 8, count.index)
   availability_zone = var.azs[count.index]
-}
-
-# modules/vpc/variables.tf
-variable "name" {
-  type = string
-}
-
-variable "cidr_block" {
-  type    = string
-  default = "10.0.0.0/16"
-}
-
-variable "public_subnets" {
-  type = list(string)
+  tags = { Name = "${var.name}-public-${count.index}" }
 }
 
 # modules/vpc/outputs.tf
@@ -64,44 +56,52 @@ output "vpc_id" {
   value = aws_vpc.main.id
 }
 
-output "public_subnet_ids" {
+output "subnet_ids" {
   value = aws_subnet.public[*].id
 }
 ```
 
 ---
 
-## Module Usage
+## Usar Módulo
 
 ```hcl
-# main.tf
 module "vpc" {
   source = "./modules/vpc"
-  
-  name           = "production"
-  cidr_block     = "10.0.0.0/16"
-  public_subnets = ["10.0.1.0/24", "10.0.2.0/24"]
-  azs            = ["us-east-1a", "us-east-1b"]
-  environment    = "prod"
+  name   = "production"
+  cidr   = "10.0.0.0/16"
+  azs    = ["us-east-1a", "us-east-1b"]
 }
 
-module "eks" {
-  source = "./modules/eks"
-  
-  vpc_id     = module.vpc.vpc_id
-  subnet_ids = module.vpc.public_subnet_ids
+module "vpc_staging" {
+  source = "./modules/vpc"
+  name   = "staging"
+  cidr   = "10.1.0.0/16"
+  azs    = ["us-east-1a"]
 }
+```
+
+---
+
+## Comandos
+
+```bash
+terraform init      # Descargar providers y modules
+terraform plan      # Preview cambios
+terraform apply     # Aplicar cambios
+terraform destroy   # Destruir infraestructura
+terraform state list  # Ver estado
 ```
 
 ---
 
 ## Conceptos Relacionados
 
-- [[Terraform IaC]] - Basics
-- [[AWS Overview]] - AWS
-- [[Pulumi]] - Alternative
-- [[Software Engineering]] - Índice
+- [[Terraform State Management]] - Estado
+- [[Ansible Fundamentals]] - Config management
+- [[GCP Cloud Run]] - GCP
+- [[AWS Lambda Functions]] - Serverless
 
 ---
 
-*"DRY infrastructure code."*
+*"Terraform: declarative infrastructure that's reproducible."*
